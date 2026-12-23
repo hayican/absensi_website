@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+node_modules
+vendor
+public/build
+public/hot
+public/storage
+storage/logs/*
+storage/testing-csv
+storage/testing-report
+bootstrap/cache/*.php
+!bootstrap/cache/.gitignore
