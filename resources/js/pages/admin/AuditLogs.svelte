@@ -144,7 +144,6 @@
         holidays: 'Hari Libur',
         activity_categories: 'Kategori Aktivitas',
         export_mappings: 'Kode Ekspor',
-        talenta_mappings: 'Pemetaan Talenta',
         audit_logs: 'Riwayat Audit',
         consent: 'Persetujuan Data',
     };
