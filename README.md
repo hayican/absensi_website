@@ -87,7 +87,7 @@ resources/js/
 ├── lib/                     # GPS client, kompresi gambar, izin perangkat, theme
 └── pages/                   # Halaman Inertia Svelte 5 (admin, office, auth, settings)
 database/                    # 39 migrasi, factory, dan seeder data demo
-tests/                       # 44 file automated tests (Pest v5)
+tests/                       # 42 file automated tests (Pest v5)
 ```
 
 ---
