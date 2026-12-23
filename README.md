@@ -1,3 +1,7 @@
+﻿<p align="center">
+  <strong>🇮🇩 Bahasa Indonesia</strong> · <a href="./README.en.md">🇬🇧 English</a>
+</p>
+
 # Absensi Website
 
 Aplikasi sistem absensi dan manajemen kehadiran karyawan berbasis web (**portofolio publik**) dengan fitur anti-fraud GPS & kamera langsung, kunjungan sales lapangan, manajemen cuti & ganti hari, rekap harian HR, ekspor laporan Excel multi-sheet, serta audit log append-only berbasis HMAC hash chain.
@@ -66,26 +70,26 @@ Aplikasi sistem absensi dan manajemen kehadiran karyawan berbasis web (**portofo
 
 ```text
 app/
-├── Console/Commands/        # Job terjadwal (shift, auto-close, retention, maintenance)
-├── Enums/                   # Enum domain (role, status absensi, cuti, lokasi, audit)
-├── Exports/                 # Generator laporan Excel multi-sheet & tabular
-├── Http/
-│   ├── Controllers/
-│   │   ├── Admin/           # Dashboard HR, review, recap, export, master data
-│   │   ├── Attendance/      # Absen kantor, sales visit, riwayat, pengajuan absensi
-│   │   ├── Auth/            # Consent UU PDP
-│   │   ├── Leave/           # Cuti & ganti hari
-│   │   ├── Security/        # Token GPS/kamera & signed URL bukti foto
-│   │   └── Settings/        # Profil & keamanan akun
-│   └── Middleware/          # Active user, single session, consent, role, CSP headers
-├── Mail/ & Notifications/   # Notifikasi status & email
-├── Models/                  # Eloquent models
-└── Services/                # GeoLocation, AntiFraud, AuditLogger, TokenGuard, dll.
+â”œâ”€â”€ Console/Commands/        # Job terjadwal (shift, auto-close, retention, maintenance)
+â”œâ”€â”€ Enums/                   # Enum domain (role, status absensi, cuti, lokasi, audit)
+â”œâ”€â”€ Exports/                 # Generator laporan Excel multi-sheet & tabular
+â”œâ”€â”€ Http/
+â”‚   â”œâ”€â”€ Controllers/
+â”‚   â”‚   â”œâ”€â”€ Admin/           # Dashboard HR, review, recap, export, master data
+â”‚   â”‚   â”œâ”€â”€ Attendance/      # Absen kantor, sales visit, riwayat, pengajuan absensi
+â”‚   â”‚   â”œâ”€â”€ Auth/            # Consent UU PDP
+â”‚   â”‚   â”œâ”€â”€ Leave/           # Cuti & ganti hari
+â”‚   â”‚   â”œâ”€â”€ Security/        # Token GPS/kamera & signed URL bukti foto
+â”‚   â”‚   â””â”€â”€ Settings/        # Profil & keamanan akun
+â”‚   â””â”€â”€ Middleware/          # Active user, single session, consent, role, CSP headers
+â”œâ”€â”€ Mail/ & Notifications/   # Notifikasi status & email
+â”œâ”€â”€ Models/                  # Eloquent models
+â””â”€â”€ Services/                # GeoLocation, AntiFraud, AuditLogger, TokenGuard, dll.
 resources/js/
-├── components/              # Komponen UI (bits-ui/Tailwind), kamera, peta Leaflet
-├── layouts/                 # Layout Auth, App Sidebar (HR), dan Mobile Employee
-├── lib/                     # GPS client, kompresi gambar, izin perangkat, theme
-└── pages/                   # Halaman Inertia Svelte 5 (admin, office, auth, settings)
+â”œâ”€â”€ components/              # Komponen UI (bits-ui/Tailwind), kamera, peta Leaflet
+â”œâ”€â”€ layouts/                 # Layout Auth, App Sidebar (HR), dan Mobile Employee
+â”œâ”€â”€ lib/                     # GPS client, kompresi gambar, izin perangkat, theme
+â””â”€â”€ pages/                   # Halaman Inertia Svelte 5 (admin, office, auth, settings)
 database/                    # 39 migrasi, factory, dan seeder data demo
 tests/                       # 42 file automated tests (Pest v5)
 ```
@@ -94,7 +98,7 @@ tests/                       # 42 file automated tests (Pest v5)
 
 ## Cara Menjalankan secara Lokal
 
-### Opsi A — Menggunakan PHP & Node Langsung (SQLite, Cepat)
+### Opsi A â€” Menggunakan PHP & Node Langsung (SQLite, Cepat)
 
 **Prasyarat:** PHP `>= 8.3` (ekstensi `gd`, `mbstring`, `pdo_sqlite`/`pdo_mysql`, `zip`), Composer 2, Node.js `>= 22`.
 
@@ -131,7 +135,7 @@ php artisan serve
 
 Akses aplikasi di `http://localhost:8000`.
 
-### Opsi B — Menggunakan Docker Compose (MySQL 8.4 + Redis 7 + Nginx)
+### Opsi B â€” Menggunakan Docker Compose (MySQL 8.4 + Redis 7 + Nginx)
 
 ```bash
 cp .env.example .env
