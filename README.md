@@ -1,7 +1,3 @@
-<p align="center">
-  <strong>🇮🇩 Bahasa Indonesia</strong> · <a href="./README.en.md">🇬🇧 English</a>
-</p>
-
 # Absensi Website
 
 Aplikasi sistem absensi dan manajemen kehadiran karyawan berbasis web (**portofolio publik**) dengan fitur anti-fraud GPS & kamera langsung, kunjungan sales lapangan, manajemen cuti & ganti hari, rekap harian HR, ekspor laporan Excel multi-sheet, serta audit log append-only berbasis HMAC hash chain.
