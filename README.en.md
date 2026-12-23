@@ -1,8 +1,8 @@
-﻿<p align="center">
-  <a href="./README.md">ðŸ‡®ðŸ‡© Bahasa Indonesia</a> Â· <strong>ðŸ‡¬ðŸ‡§ English</strong>
+<p align="center">
+  <a href="./README.md">🇮🇩 Bahasa Indonesia</a> · <strong>🇬🇧 English</strong>
 </p>
 
-# Absensi Web â€” PT. Nusantara Demo
+# Absensi Website
 
 A web-based employee attendance and workforce management system (**public portfolio**) featuring anti-fraud GPS & live-camera verification, field sales visits, leave & compensatory day-off (`Ganti Hari`) workflows, HR daily recaps, multi-sheet Excel exports, and an append-only audit log backed by an HMAC hash chain.
 
@@ -70,26 +70,26 @@ A web-based employee attendance and workforce management system (**public portfo
 
 ```text
 app/
-â”œâ”€â”€ Console/Commands/        # Scheduled jobs (shifts, auto-close, retention, maintenance)
-â”œâ”€â”€ Enums/                   # Domain enums (roles, attendance, leave, locations, audit)
-â”œâ”€â”€ Exports/                 # Multi-sheet & tabular Excel report generators
-â”œâ”€â”€ Http/
-â”‚   â”œâ”€â”€ Controllers/
-â”‚   â”‚   â”œâ”€â”€ Admin/           # HR dashboard, reviews, recaps, exports, master data
-â”‚   â”‚   â”œâ”€â”€ Attendance/      # Office attendance, sales visits, history, requests
-â”‚   â”‚   â”œâ”€â”€ Auth/            # Privacy consent flow
-â”‚   â”‚   â”œâ”€â”€ Leave/           # Leave & compensatory day-off (Ganti Hari)
-â”‚   â”‚   â”œâ”€â”€ Security/        # GPS/camera tokens & signed evidence URLs
-â”‚   â”‚   â””â”€â”€ Settings/        # Profile & account security
-â”‚   â””â”€â”€ Middleware/          # Active user, single session, consent, role, CSP headers
-â”œâ”€â”€ Mail/ & Notifications/   # Status notifications & rejection emails
-â”œâ”€â”€ Models/                  # Eloquent models
-â””â”€â”€ Services/                # GeoLocation, AntiFraud, AuditLogger, TokenGuard, etc.
+├── Console/Commands/        # Scheduled jobs (shifts, auto-close, retention, maintenance)
+├── Enums/                   # Domain enums (roles, attendance, leave, locations, audit)
+├── Exports/                 # Multi-sheet & tabular Excel report generators
+├── Http/
+│   ├── Controllers/
+│   │   ├── Admin/           # HR dashboard, reviews, recaps, exports, master data
+│   │   ├── Attendance/      # Office attendance, sales visits, history, requests
+│   │   ├── Auth/            # Privacy consent flow
+│   │   ├── Leave/           # Leave & compensatory day-off (Ganti Hari)
+│   │   ├── Security/        # GPS/camera tokens & signed evidence URLs
+│   │   └── Settings/        # Profile & account security
+│   └── Middleware/          # Active user, single session, consent, role, CSP headers
+├── Mail/ & Notifications/   # Status notifications & rejection emails
+├── Models/                  # Eloquent models
+└── Services/                # GeoLocation, AntiFraud, AuditLogger, TokenGuard, etc.
 resources/js/
-â”œâ”€â”€ components/              # UI components (bits-ui/Tailwind), camera, Leaflet maps
-â”œâ”€â”€ layouts/                 # Auth, HR App Sidebar, and Mobile Employee layouts
-â”œâ”€â”€ lib/                     # GPS client, image compressor, permissions, theme state
-â””â”€â”€ pages/                   # Inertia Svelte 5 pages (admin, office, auth, settings)
+├── components/              # UI components (bits-ui/Tailwind), camera, Leaflet maps
+├── layouts/                 # Auth, HR App Sidebar, and Mobile Employee layouts
+├── lib/                     # GPS client, image compressor, permissions, theme state
+└── pages/                   # Inertia Svelte 5 pages (admin, office, auth, settings)
 database/                    # 39 migrations, factories, and demo seeder
 tests/                       # 42 automated test files (Pest v5)
 ```
@@ -98,7 +98,7 @@ tests/                       # 42 automated test files (Pest v5)
 
 ## Running Locally
 
-### Option A â€” Direct PHP & Node (SQLite, Quick Start)
+### Option A — Direct PHP & Node (SQLite, Quick Start)
 
 **Prerequisites:** PHP `>= 8.3` (`gd`, `mbstring`, `pdo_sqlite`/`pdo_mysql`, `zip`), Composer 2, Node.js `>= 22`.
 
@@ -135,7 +135,7 @@ php artisan serve
 
 Open `http://localhost:8000` in your browser.
 
-### Option B â€” Docker Compose (MySQL 8.4 + Redis 7 + Nginx)
+### Option B — Docker Compose (MySQL 8.4 + Redis 7 + Nginx)
 
 ```bash
 cp .env.example .env
