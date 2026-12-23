@@ -1,0 +1,188 @@
+services:
+    app:
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+        container_name: absensi_web_app
+        restart: unless-stopped
+        working_dir: /var/www/html
+        volumes:
+            - .:/var/www/html
+            - attendance_private_storage:/var/www/html/storage/app/private
+        environment:
+            APP_ENV: ${APP_ENV:?APP_ENV wajib diisi}
+            INERTIA_DEVTOOLS_ENABLED: 'false'
+            DB_CONNECTION: mysql
+            DB_HOST: mysql
+            DB_PORT: 3306
+            DB_DATABASE: ${DB_DATABASE:-absensi_web}
+            DB_USERNAME: ${DB_USERNAME:-absensi_user}
+            DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD wajib diisi}
+            REDIS_HOST: redis
+            REDIS_PORT: 6379
+            REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD wajib diisi}
+            CACHE_STORE: redis
+            QUEUE_CONNECTION: redis
+            SESSION_DRIVER: redis
+        depends_on:
+            mysql:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+        networks:
+            - absensi_network
+
+    nginx:
+        image: nginx:1.27-alpine
+        container_name: absensi_web_nginx
+        restart: unless-stopped
+        ports:
+            - '127.0.0.1:${APP_PORT:-8080}:80'
+        volumes:
+            - ./public:/var/www/html/public:ro
+            - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+        depends_on:
+            - app
+        networks:
+            - absensi_network
+
+    mysql:
+        image: mysql:8.4
+        container_name: absensi_web_mysql
+        restart: unless-stopped
+        command: ['--log-bin-trust-function-creators=1']
+        environment:
+            MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD wajib diisi}
+            MYSQL_DATABASE: ${DB_DATABASE:-absensi_web}
+            DB_DATABASE: ${DB_DATABASE:-absensi_web}
+            DB_DATABASE_TEST: ${DB_DATABASE_TEST:-absensi_web_test}
+            DB_MIGRATOR_USER: ${DB_MIGRATOR_USER:-absensi_migrator}
+            DB_MIGRATOR_PASSWORD: ${DB_MIGRATOR_PASSWORD:?DB_MIGRATOR_PASSWORD wajib diisi}
+            DB_USERNAME: ${DB_USERNAME:-absensi_user}
+            DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD wajib diisi}
+            TZ: UTC
+        volumes:
+            - mysql_data:/var/lib/mysql
+            - ./docker/mysql/init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+            - ./docker/mysql/my.cnf:/etc/mysql/conf.d/my.cnf:ro
+        healthcheck:
+            test:
+                [
+                    'CMD-SHELL',
+                    'MYSQL_PWD="$${MYSQL_ROOT_PASSWORD}" mysqladmin ping -h localhost -u root',
+                ]
+            interval: 5s
+            timeout: 5s
+            retries: 15
+        networks:
+            - absensi_network
+
+    redis:
+        image: redis:7-alpine
+        container_name: absensi_web_redis
+        restart: unless-stopped
+        command:
+            [
+                'redis-server',
+                '--appendonly',
+                'yes',
+                '--requirepass',
+                '${REDIS_PASSWORD:?REDIS_PASSWORD wajib diisi}',
+            ]
+        environment:
+            REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD wajib diisi}
+        volumes:
+            - redis_data:/data
+        healthcheck:
+            test:
+                [
+                    'CMD-SHELL',
+                    'REDISCLI_AUTH="$${REDIS_PASSWORD}" redis-cli ping',
+                ]
+            interval: 5s
+            timeout: 3s
+            retries: 10
+        networks:
+            - absensi_network
+
+    queue:
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+        container_name: absensi_web_queue
+        restart: unless-stopped
+        user: www-data
+        working_dir: /var/www/html
+        command:
+            [
+                'php',
+                'artisan',
+                'queue:work',
+                'redis',
+                '--sleep=3',
+                '--tries=3',
+                '--max-time=3600',
+            ]
+        volumes:
+            - .:/var/www/html
+            - attendance_private_storage:/var/www/html/storage/app/private
+        environment:
+            DB_CONNECTION: mysql
+            DB_HOST: mysql
+            DB_PORT: 3306
+            DB_DATABASE: ${DB_DATABASE:-absensi_web}
+            DB_USERNAME: ${DB_USERNAME:-absensi_user}
+            DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD wajib diisi}
+            REDIS_HOST: redis
+            REDIS_PORT: 6379
+            REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD wajib diisi}
+            CACHE_STORE: redis
+            QUEUE_CONNECTION: redis
+        depends_on:
+            mysql:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+        networks:
+            - absensi_network
+
+    scheduler:
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+        container_name: absensi_web_scheduler
+        restart: unless-stopped
+        user: www-data
+        working_dir: /var/www/html
+        command: ['sh', '-c', 'php artisan schedule:work']
+        volumes:
+            - .:/var/www/html
+            - attendance_private_storage:/var/www/html/storage/app/private
+        environment:
+            DB_CONNECTION: mysql
+            DB_HOST: mysql
+            DB_PORT: 3306
+            DB_DATABASE: ${DB_DATABASE:-absensi_web}
+            DB_USERNAME: ${DB_USERNAME:-absensi_user}
+            DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD wajib diisi}
+            REDIS_HOST: redis
+            REDIS_PORT: 6379
+            REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD wajib diisi}
+            CACHE_STORE: redis
+            QUEUE_CONNECTION: redis
+        depends_on:
+            mysql:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+        networks:
+            - absensi_network
+
+networks:
+    absensi_network:
+        driver: bridge
+
+volumes:
+    mysql_data:
+    redis_data:
+    attendance_private_storage:

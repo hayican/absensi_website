@@ -1,0 +1,372 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans:
+        'Onest', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-danger: var(--danger);
+    --color-highlight: var(--highlight);
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar-background);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+@layer utilities {
+    body,
+    html {
+        --font-sans:
+            'Onest', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+            'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    }
+}
+
+:root {
+    --background: #f7f7f5;
+    --foreground: #1c1917;
+    --card: #ffffff;
+    --card-foreground: #1c1917;
+    --popover: #ffffff;
+    --popover-foreground: #1c1917;
+    --primary: #8b5a2b;
+    --primary-foreground: #ffffff;
+    --secondary: #4e2e17;
+    --secondary-foreground: #ffffff;
+    --muted: #f0efec;
+    --muted-foreground: #6b6762;
+    --accent: #f0efec;
+    --accent-foreground: #1c1917;
+    --destructive: #d64545;
+    --destructive-foreground: #ffffff;
+    --border: #e8e7e4;
+    --input: #d8d6d2;
+    --ring: #8b5a2b;
+    --success: #2fa36b;
+    --warning: #e8a317;
+    --danger: #d64545;
+    --highlight: #e0a44a;
+    --chart-1: #8b5a2b;
+    --chart-2: #e0a44a;
+    --chart-3: #2fa36b;
+    --chart-4: #e8a317;
+    --chart-5: #4e2e17;
+    --radius: 0.75rem;
+    --sidebar-background: #8b5a2b;
+    --sidebar-foreground: #fbf8f4;
+    --sidebar-primary: #fbf8f4;
+    --sidebar-primary-foreground: #4e2e17;
+    --sidebar-accent: #9c6a3a;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #a8784a;
+    --sidebar-ring: #e0a44a;
+    --sidebar: #8b5a2b;
+    --notif-success: #16a34a;
+    --notif-success-soft: #f0fdf4;
+    --notif-success-border: #86efac;
+    --notif-error: #dc2626;
+    --notif-error-soft: #fef2f2;
+    --notif-error-border: #fca5a5;
+}
+
+.dark {
+    --background: #161514;
+    --foreground: #f2efea;
+    --card: #201e1c;
+    --card-foreground: #f2efea;
+    --popover: #201e1c;
+    --popover-foreground: #f2efea;
+    --primary: #8b5a2b;
+    --primary-foreground: #ffffff;
+    --secondary: #2b2825;
+    --secondary-foreground: #f2efea;
+    --muted: #2b2825;
+    --muted-foreground: #b5afa6;
+    --accent: #2b2825;
+    --accent-foreground: #f2efea;
+    --destructive: #f87171;
+    --destructive-foreground: #1a1111;
+    --border: #3b3631;
+    --input: #453f39;
+    --ring: #d4965a;
+    --success: #34d399;
+    --warning: #fbbf24;
+    --danger: #f87171;
+    --highlight: #e8b05b;
+    --chart-1: #d4965a;
+    --chart-2: #e8b05b;
+    --chart-3: #34d399;
+    --chart-4: #fbbf24;
+    --chart-5: #d6c3b1;
+    --sidebar-background: #4e3118;
+    --sidebar-foreground: #f2efea;
+    --sidebar-primary: #161514;
+    --sidebar-primary-foreground: #f2efea;
+    --sidebar-accent: #633f20;
+    --sidebar-accent-foreground: #f2efea;
+    --sidebar-border: #6e4826;
+    --sidebar-ring: #d4965a;
+    --sidebar: #4e3118;
+    --notif-success: #15803d;
+    --notif-success-soft: #12291b;
+    --notif-success-border: #2e8555;
+    --notif-error: #c93b3b;
+    --notif-error-soft: #2d1616;
+    --notif-error-border: #b93838;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+@keyframes app-pop-in {
+    0% {
+        opacity: 0;
+        transform: translateY(6px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes app-check-pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.55) rotate(-14deg);
+    }
+    65% {
+        opacity: 1;
+        transform: scale(1.16) rotate(4deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes app-nudge-x {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    20%,
+    60% {
+        transform: translateX(-4px);
+    }
+    40%,
+    80% {
+        transform: translateX(4px);
+    }
+}
+
+@keyframes app-bell-wiggle {
+    0%,
+    78%,
+    100% {
+        transform: rotate(0deg);
+    }
+    82% {
+        transform: rotate(14deg);
+    }
+    86% {
+        transform: rotate(-12deg);
+    }
+    90% {
+        transform: rotate(8deg);
+    }
+    94% {
+        transform: rotate(-5deg);
+    }
+}
+
+@keyframes app-radar-pulse {
+    0% {
+        opacity: 0.85;
+        transform: scale(1);
+    }
+    75%,
+    100% {
+        opacity: 0;
+        transform: scale(2.4);
+    }
+}
+
+@keyframes app-cross-pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.55) rotate(14deg);
+    }
+    55% {
+        opacity: 1;
+        transform: scale(1.14) rotate(-6deg);
+    }
+    80% {
+        transform: scale(0.97) rotate(3deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes app-hold-fill {
+    0% {
+        transform: scaleX(0);
+    }
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+.animate-pop-in {
+    animation: app-pop-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-check-pop {
+    animation: app-check-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-cross-pop {
+    animation: app-cross-pop 440ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-nudge-x {
+    animation: app-nudge-x 320ms ease-in-out both;
+}
+
+.animate-bell-wiggle {
+    transform-origin: top center;
+    animation: app-bell-wiggle 3.6s ease-in-out infinite;
+}
+
+.animate-radar-pulse {
+    animation: app-radar-pulse 1.25s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.animate-hold-fill {
+    animation: app-hold-fill 3000ms linear forwards;
+}
+
+.app-sidebar-active {
+    position: relative;
+    background-color: var(--background);
+    color: var(--sidebar-primary-foreground);
+    border-top-left-radius: 9999px;
+    border-bottom-left-radius: 9999px;
+}
+
+.app-sidebar-active::before,
+.app-sidebar-active::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+
+.app-sidebar-active::before {
+    top: -20px;
+    background: radial-gradient(
+        circle at 0 0,
+        transparent 20px,
+        var(--background) 20.5px
+    );
+}
+
+.app-sidebar-active::after {
+    bottom: -20px;
+    background: radial-gradient(
+        circle at 0 100%,
+        transparent 20px,
+        var(--background) 20.5px
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-pop-in,
+    .animate-check-pop,
+    .animate-cross-pop,
+    .animate-nudge-x,
+    .animate-bell-wiggle,
+    .animate-radar-pulse,
+    .animate-hold-fill {
+        animation: none;
+    }
+}
